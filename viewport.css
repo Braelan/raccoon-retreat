@@ -1,0 +1,80 @@
+/* Keep the yard AND its controls visible on short laptop displays. */
+.toolbar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;padding:10px 0}
+.toolbar .tool-group{display:contents}.toolbar .tools-title{display:none}
+.toolbar .tool,.toolbar .utility,.toolbar .door-control{min-width:0;width:100%;min-height:65px;padding:10px 8px;gap:8px;justify-content:center;text-align:left}
+.toolbar b{font-size:14px}.toolbar small{font-size:12px;line-height:1.4}
+.bridge-control{border-color:#e0bd7866;background:#4b432f}.bridge-control.open{background:#2d513c}
+.dialog{max-height:calc(100% - 10px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#8caa78 #1c3b33}
+.game-shell{container-type:inline-size}
+.roster-strip{position:absolute;left:24px;right:24px;bottom:48px;display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:11px;pointer-events:none;text-shadow:0 1px 5px #193c31}
+.roster-strip span,.roster-strip b{background:#173d30e8;border:1px solid #e9dda32b;padding:7px 11px;border-radius:7px;font-weight:500;color:#f3eac8;line-height:1.6}
+.roster-strip b{color:#f0cb9b;white-space:nowrap}
+#app:has(#menu:not([hidden])) .roster-strip{display:none}
+.hud-card.cat-card{min-width:228px}
+@container(max-width:1000px){.roster-strip{left:16px;right:16px;bottom:43px;font-size:9px;gap:8px}.roster-strip span,.roster-strip b{padding:5px 8px}.hud-card.cat-card{min-width:190px}}
+@media(max-width:600px){.roster-strip{left:8px;right:8px;bottom:58px;flex-direction:column;gap:5px;align-items:flex-start;font-size:9px}.roster-strip span{max-width:100%;line-height:1.5}.hud-card.cat-card{min-width:0}}
+@media(min-width:801px){
+  #app{width:min(1512px,100%,calc((100dvh - 208px)*1.777778 + 56px));padding:0 28px}
+  .topbar{height:72px}
+  .toolbar{min-height:90px}
+  .bottom-note{padding:12px 0 18px}
+  .intro-panel{top:15%}
+  h1{font-size:clamp(38px,6.1cqw,79px);margin:16px 0 13px}
+  .intro-panel>p{font-size:clamp(12px,1.25cqw,16px);margin:12px 0 20px;line-height:1.7}
+  .intro-foot{margin-top:13px}
+  .menu-options{margin-top:13px}
+  .tool-group{gap:8px}
+  .tools-title{display:none}
+  .tool{min-width:128px;padding:10px 11px}
+  .night-label{display:none}
+}
+@container(max-width:1000px){
+  .scene-top{top:17px;left:20px;right:20px;font-size:9px}
+  .intro-panel .primary{font-size:12px;min-height:46px;padding:14px 17px;width:267px}
+  .intro-foot{font-size:10px;gap:11px}
+  .menu-options{font-size:10px}
+  .menu-options select{font-size:10px}
+  .hud{top:43px;left:16px;right:16px;gap:7px}
+  .hud-card{min-width:170px;padding:9px 12px}
+  .hud-icon{font-size:24px}
+  .meter{width:118px}
+  .time-card{min-width:112px}
+  .hud-card strong{font-size:11px}
+  .time-card strong{font-size:22px}
+  .world-hint{font-size:10px;bottom:13px;padding:7px 13px}
+  .toast{font-size:11px;bottom:53px;padding:9px 14px}
+  .briefing-dialog{padding:22px 27px;width:440px}
+  .briefing-dialog h2{font-size:30px;margin:10px 0 12px}
+  .briefing-dialog>p{font-size:12px;margin-bottom:12px}
+  .brief-objectives{gap:8px;margin:14px 0}
+  .brief-objectives p{font-size:11px}
+  .brief-objectives b{font-size:12px}
+  .brief-tip{font-size:11px;padding:9px 12px}
+  .briefing-dialog .primary{margin-top:15px;min-height:46px;padding:13px 18px}
+  .help-dialog{padding:20px 26px}
+  .help-dialog h2{font-size:26px}
+  .help-grid{gap:10px 18px;margin:14px 0}
+  .help-grid span{font-size:10px}
+  .help-dialog>p{margin-bottom:12px}
+}
+@media(min-width:801px) and (max-height:760px){
+  .brand{font-size:14px;letter-spacing:1.5px}
+  .brand small{font-size:8px}
+  .brand-mark{height:35px;width:35px;font-size:29px}
+  .tool{min-width:115px;gap:7px;padding:9px 8px}
+  .tool b,.utility b,.door-control b{font-size:11px}
+  .tool small,.utility small,.door-control small{font-size:9px}
+  .tool-drawing{font-size:24px}
+  .tool-count{margin-left:0}
+  .utility{padding:8px 4px}
+  .door-control{padding:10px 12px}
+  .intro-panel{top:14%}
+  .intro-panel>p{margin-bottom:15px}
+  .intro-foot{margin-top:10px}
+  .menu-options{margin-top:10px}
+  .weather{font-size:12px}
+}
+@media(max-width:800px){canvas{object-fit:fill}.game-shell{aspect-ratio:4/3}.intro-panel{top:14%}}
+@media(max-width:450px){.game-shell{aspect-ratio:1/1.25}.intro-panel{top:20%}}
+@media(max-width:800px){.toolbar{grid-template-columns:repeat(3,minmax(0,1fr))}.toolbar .tool,.toolbar .utility,.toolbar .door-control{padding:10px 5px;gap:5px}.toolbar b{font-size:14px}.toolbar small{font-size:11px}.toolbar .tool-drawing,.toolbar .door-control>span:first-child{font-size:22px}}
+@media(max-width:450px){.toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}.toolbar .tool-group:first-child{display:contents}.toolbar .tool,.toolbar .utility,.toolbar .door-control{min-height:66px}.toolbar small{font-size:12px}.roster-strip b{white-space:normal}}

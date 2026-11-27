@@ -1,0 +1,55 @@
+/* Touch targets and a proportional yard, in portrait and landscape. */
+button,a,select{touch-action:manipulation}
+canvas{object-fit:contain}
+.phone-tip{display:none}
+#fullscreen{font-size:22px;min-width:44px;min-height:44px}
+#app:fullscreen{width:100%;max-width:none;height:100dvh;overflow:auto;background:#102625;padding:0 max(12px,env(safe-area-inset-right)) 12px max(12px,env(safe-area-inset-left))}
+html.immersive #app{position:fixed;inset:0;z-index:100;width:100%;max-width:none;height:100dvh;overflow:auto;background:#102625;padding:0 max(12px,env(safe-area-inset-right)) 12px max(12px,env(safe-area-inset-left))}
+@media(max-width:800px){
+ html,body{width:100%;overflow-x:hidden}body{align-items:flex-start}
+ #app{width:100%;max-width:none;padding:0 max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+ .topbar{height:64px;gap:6px}.brand{font-size:12px;letter-spacing:1px}.brand-mark,.brand small{display:none}
+ .header-actions{gap:4px}.icon-button{min-width:44px;min-height:44px;font-size:14px;padding:8px}.icon-button span{display:none}
+ .game-shell{aspect-ratio:auto;overflow:visible;display:flex;flex-direction:column;border-radius:10px}
+ .game-shell canvas{width:100%;height:auto;aspect-ratio:16/9;border-radius:10px;object-fit:contain}
+ .scene-top{display:none}
+ .hud{position:static;display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:5px;margin:8px 6px 0}
+ .hud-card,.hud-card.cat-card,.time-card{min-width:0;padding:8px 6px;gap:0}
+ .hud-card strong{font-size:12px;line-height:1.4;white-space:normal}.hud-label{font-size:10px;letter-spacing:.5px}.hud-icon,.time-card>span:last-child{display:none}
+ .meter{width:100%;min-width:0}.time-card strong{font-size:21px}
+ .roster-strip{position:static;display:flex;align-items:flex-start;gap:4px;margin:6px;flex-direction:column;font-size:12px}
+ .roster-strip span,.roster-strip b{padding:4px 7px;max-width:100%;white-space:normal;line-height:1.4}
+ .world-hint{position:static;transform:none;max-width:none;width:auto;margin:0 6px 8px;padding:8px;font-size:13px;line-height:1.45;white-space:normal;text-align:left}
+ .toast{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:120;width:max-content;max-width:calc(100vw - 24px);font-size:14px;line-height:1.45;pointer-events:none}
+ .toolbar{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:8px 0;min-height:0;position:sticky;bottom:0;z-index:20;background:#102625}
+ .toolbar .tool,.toolbar .utility,.toolbar .door-control{min-height:72px;padding:8px 4px;gap:5px}
+ .toolbar b{font-size:14px;line-height:1.25}.toolbar small{font-size:11px;line-height:1.3}
+ .toolbar .tool-drawing,.toolbar .door-control>span:first-child{font-size:22px}.tool-count,.ready-dot{display:none}
+ .bottom-note{font-size:12px;line-height:1.4;padding:5px 0}.bottom-note>span:last-child{display:none}
+ .screen.modal-shade{position:fixed;inset:0;z-index:110;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));overflow:auto}
+ .dialog,.help-dialog,.briefing-dialog{width:min(520px,100%);max-height:calc(100dvh - 32px);padding:22px;overflow:auto}
+ .dialog>p,.brief-objectives p,.help-grid span{font-size:16px;line-height:1.55}.brief-objectives b,.help-grid b{font-size:16px}
+ .brief-tip{font-size:14px;line-height:1.5}.help-grid{grid-template-columns:1fr;gap:16px}.dialog .primary,.secondary,.text-button{min-height:48px;font-size:16px}
+ .help-shortcuts{font-size:12px}.result-stats{gap:20px}.result-stats span{font-size:12px}
+ .game-shell:has(#menu:not([hidden])){min-height:540px;overflow:hidden}
+ .game-shell:has(#menu:not([hidden])) canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+ #menu{background:linear-gradient(90deg,#143b30f5,#19432ed9 60%,#204b3460)}
+ .intro-panel{top:9%;left:7%;width:86%}.intro-panel h1{font-size:clamp(42px,12vw,62px);letter-spacing:-2px}
+ .intro-panel>p{font-size:16px;margin:14px 0 20px;line-height:1.55}.intro-panel .phone-tip{font-size:14px;color:#e8d9ab;margin:0 0 18px}
+ .intro-panel .primary{width:100%;min-height:52px;font-size:16px}.menu-options{font-size:14px;gap:8px;flex-wrap:wrap}
+ .menu-options select{font-size:16px;max-width:100%;min-height:44px}.intro-foot{font-size:12px}.menu-bottom{font-size:12px;left:7%;right:7%;bottom:15px;line-height:1.4}
+}
+@media(pointer:coarse){.phone-tip{display:block}.icon-button{min-height:44px}.toolbar b{font-size:14px}}
+@media(max-width:400px){.topbar .brand{font-size:11px;flex:1;min-width:0}.topbar .brand b{display:block}.header-actions{flex-shrink:0}.header-actions #sound{padding:7px 5px}}
+@media(max-height:500px) and (orientation:landscape) and (hover:none){
+ body{min-height:100dvh;overflow:hidden}
+ #app,#app:fullscreen,html.immersive #app{width:100%;height:100dvh;padding:0 max(6px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));display:grid;grid-template-columns:minmax(0,1fr) 190px;grid-template-rows:48px minmax(0,1fr);gap:4px 8px;overflow:hidden}
+ .topbar{grid-column:1/-1;height:48px}.game-shell{grid-column:1;grid-row:2;min-height:0;display:block;overflow:hidden}
+ .game-shell canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+ .hud{position:absolute;top:0;left:0;right:0;margin:0;gap:3px}.hud-card{padding:4px 6px;background:#193d30d9}.hud-label,.meter{display:none}.hud-card strong{font-size:12px}.time-card strong{font-size:16px}
+ .roster-strip,.world-hint,.bottom-note,.scene-top{display:none!important}
+ .toolbar{position:static;grid-column:2;grid-row:2;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));padding:0;gap:5px}
+ .toolbar .tool,.toolbar .utility,.toolbar .door-control{flex-direction:column;min-height:0;padding:6px 3px;text-align:center;justify-content:center}.toolbar small{font-size:11px}.toolbar .tool-drawing,.toolbar .door-control>span:first-child,.toolbar .utility>span:first-child{display:none}
+ .game-shell:has(#menu:not([hidden])){min-height:0}.intro-panel{top:5%;left:5%;width:90%}.intro-panel h1{font-size:32px;line-height:1;margin:10px 0}.intro-panel h1 br{display:none}.intro-panel>p{font-size:14px;margin:8px 0}.intro-panel .phone-tip,.intro-foot,.menu-bottom,.eyebrow{display:none}.intro-panel .primary{min-height:44px;font-size:14px;padding:9px 14px;width:min(300px,100%)}.menu-options{margin-top:8px;font-size:12px}.menu-options select{font-size:14px;min-height:36px}.intro-panel .text-button{min-height:30px;font-size:13px;margin:0}
+ .toast{max-width:calc(100vw - 224px);left:calc((100vw - 204px)/2);bottom:12px;font-size:13px}
+}

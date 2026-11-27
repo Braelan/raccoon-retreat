@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#142f2e">
+  <meta name="description" content="A cozy lakeside game of doors, distractions, and one very determined raccoon. Feed a growing crew of cats while outsmarting more raccoons each night.">
+  <title>Raccoon Retreat · A little backyard mischief</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="viewport.css">
+  <link rel="stylesheet" href="mobile.css">
+</head>
+<body>
+<main id="app">
+  <header class="topbar">
+    <a class="brand" href="#" id="home-link" aria-label="Raccoon Retreat menu"><span class="brand-mark">◒</span><span>RACCOON <b>RETREAT</b><small>A LITTLE BACKYARD MISCHIEF</small></span></a>
+    <div class="night-label"><span id="night-kicker">WELCOME TO THE LAKE</span><strong id="night-title">Make yourself at home.</strong></div>
+    <div class="header-actions"><button id="fullscreen" class="icon-button" aria-label="Enter full screen" title="Full screen">⛶</button><button id="sound" class="icon-button" aria-label="Turn sound on" title="Sound on / off">Sound off</button><button id="help" class="icon-button" title="How to play (H)">? <span>How to play</span></button><button id="pause" class="icon-button" aria-label="Pause game" title="Pause (P)">Ⅱ</button></div>
+  </header>
+
+  <section class="game-shell" aria-label="Raccoon Retreat game">
+    <canvas id="game" width="1280" height="720" tabindex="0" aria-label="Lakeside yard. Press B or click the drawbridge to lower or raise the feeding ramp. Click the house door to open or close it. Select a tool below, then click the yard to use it."></canvas>
+    <div class="scene-top"><div class="location"><span class="location-dot"></span> PINECONE LAKE <span class="location-divider">/</span> YOUR BACKYARD</div><div class="weather" id="weather">A little peace. A little mischief.</div></div>
+    <div class="hud" id="hud" hidden>
+      <div class="hud-card cat-card"><span class="hud-icon">♧</span><div><span class="hud-label">YOUR CATS</span><strong id="cat-status">On her way to supper</strong><div class="meter"><i id="cat-meter"></i></div></div></div>
+      <div class="hud-card food-card"><span class="hud-icon">◡</span><div><span class="hud-label">CAT FOOD LEFT</span><strong id="food-status">100%</strong><div class="meter food"><i id="food-meter"></i></div></div></div>
+      <div class="hud-card time-card"><span class="hud-label">UNTIL SUNRISE</span><strong id="time-status">0:45</strong><span id="score-status">0 kindness points</span></div>
+    </div>
+    <div class="roster-strip" id="roster-strip"><span id="cat-roster"></span><b id="intruder-status"></b></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="world-hint" id="world-hint" hidden>Tap the drawbridge to let the cats up. Keep an eye on those striped tails.</div>
+
+    <div class="screen" id="menu">
+      <div class="intro-panel">
+        <div class="eyebrow"><span></span> A COZY GAME OF WITS</div>
+        <h1>Your yard.<br>His <em>big plans.</em></h1>
+        <p>Good cats. Sneaky raccoons.<br>A peaceful evening is in your hands.</p>
+        <p class="phone-tip">Touch controls below the yard. Turn your phone sideways for a bigger view.</p>
+        <button class="primary" id="start">Let the mischief begin <span>▶</span></button>
+        <div class="menu-options"><label for="difficulty">Your pace</label><select id="difficulty"><option value="cozy">Cozy · more breathing room</option><option value="classic" selected>Classic · a clever little challenge</option><option value="sneaky">Sneaky · quick paws</option></select></div>
+        <div class="intro-foot"><span>5 increasingly wild nights</span><i>✦</i><span>Only gentle tricks</span></div>
+        <button id="continue" class="text-button" hidden>Continue your saved adventure</button>
+      </div>
+      <div class="animal-caption"><span class="caption-line"></span><span>Looks innocent.<br><b>Has absolutely made plans.</b></span></div>
+      <div class="menu-bottom">A raised feeding deck. One drawbridge. Timing is everything.</div>
+    </div>
+
+    <div class="screen modal-shade" id="briefing" hidden><article class="dialog briefing-dialog"><div class="eyebrow" id="brief-kicker">NIGHT 1 OF 5</div><h2 id="brief-title">The supper shuffle</h2><p id="brief-description"></p><div class="brief-objectives"><div><span>01</span><p><b>Supper first</b>Lower the drawbridge so every cat can reach the raised feeding deck.</p></div><div><span>02</span><p><b>Then, a warm welcome</b>Let every cat inside. Close the door between arrivals.</p></div><div><span>03</span><p><b>Hold the fort</b>Raise the ramp to block raccoons. Never trap one on the deck with cats.</p></div></div><div class="brief-tip" id="brief-tip"></div><button class="primary" id="begin-night">Ready for the evening <span>▶</span></button></article></div>
+
+    <div class="screen modal-shade" id="help-screen" hidden><article class="dialog help-dialog"><div class="eyebrow">THE ART OF A PEACEFUL BACKYARD</div><h2>A little kindness.<br>A little strategy.</h2><p>Cats arrive in waves, eat outside, then wait by the house. Get EVERY cat fed and inside, and protect the yard until sunrise. Each night adds animals: 1/1, 2/2, 3/3, 4/4, then 5 cats and 6 raccoons.</p><div class="help-grid"><div><b>Drawbridge · B</b><span>Lower it for cats to reach the feeding deck and get back down. Raise it before raccoons climb up. Both species use the same ramp; wait for animals crossing it to clear.</span></div><div><b>Door · D</b><span>Click the glowing doorstep or press D. Every cat AND raccoon can enter an open door!</span></div><div><b>Water · 1 / Space</b><span>Select the water gun and click near the raccoon. Space targets the most urgent raccoon. A splash affects nearby raccoons too. Unlimited water; a short refill between squirts.</span></div><div><b>Apple decoy · 2</b><span>Click the lawn to place an apple. It attracts raccoons, never cats. Three per night.</span></div><div><b>Soft chute · T</b><span>Open the wooden hatch for five seconds. It gently slides the raccoon back to the forest. Try an apple on the hatch!</span></div><div><b>Call the cats · C</b><span>Encourage all arrived cats toward supper, or home once full. Use the button or click a cat.</span></div><div><b>The rest of the yard</b><span>Click dog food to cover it, the shed latch to reset it, and the feeder to raise it. New jobs appear on later nights.</span></div></div><div class="brief-tip">GAME OVER if a raised drawbridge traps ANY raccoon on the feeding deck with a cat, if a raccoon enters the house, or if the cat bowl is emptied. Everything is gentle: no weapons, injuries, or lethal traps.</div><button class="primary" id="close-help">Got it <span>✓</span></button><small class="help-shortcuts">P / Esc: pause · R: retry the current night · H: this guide</small></article></div>
+
+    <div class="screen modal-shade" id="pause-screen" hidden><article class="dialog small-dialog"><div class="eyebrow">TAKE A BREATHER</div><h2>A quiet little pause.</h2><p>The cats and the mischief can wait.</p><button class="primary" id="resume">Back to the backyard <span>▶</span></button><button class="secondary" id="restart">Restart this night</button><button class="text-button" id="back-menu">Main menu</button></article></div>
+
+    <div class="screen modal-shade" id="result" hidden><article class="dialog result-dialog"><div class="result-emblem" id="result-emblem">☀</div><div class="eyebrow" id="result-kicker">A NEW DAY AT PINECONE LAKE</div><h2 id="result-title">Everyone is where<br>they belong.</h2><p id="result-description"></p><div class="result-stats" id="result-stats"></div><button class="primary" id="result-next">Another evening <span>▶</span></button><button class="text-button" id="result-menu">Return to the lake</button></article></div>
+  </section>
+
+  <footer class="toolbar" id="toolbar">
+    <div class="tool-group"><span class="tools-title">YOUR GENTLE<br><b>DEFENSES</b></span><button class="tool selected" id="tool-water" data-tool="water"><span class="tool-drawing">♒</span><span><b id="water-label">Water gun</b><small id="water-detail">1 · click to squirt</small></span><i class="ready-dot"></i></button><button class="tool" id="tool-apple" data-tool="apple"><span class="tool-drawing apple-icon">♧</span><span><b>Apple decoy</b><small id="apple-detail">2 · three per night</small></span><span class="tool-count" id="apple-count">3</span></button><button class="tool" id="tool-trap"><span class="tool-drawing">▱</span><span><b>Soft chute</b><small id="trap-detail">T · a safe trip home</small></span></button></div>
+    <div class="tool-group right-tools"><button class="door-control bridge-control" id="bridge" aria-pressed="false" title="Raise or lower the drawbridge (B)"><span aria-hidden="true">▱</span><span><b id="bridge-label">Lower drawbridge</b><small>B · let the cats up</small></span></button><button class="utility" id="call-cat"><span>♬</span><span><b>Call the cats</b><small>C · supper, then home</small></span></button><button class="door-control" id="door"><span id="door-icon">▥</span><span><b id="door-label">Door closed</b><small>D · click to open</small></span></button></div>
+  </footer>
+  <div class="bottom-note"><span id="bottom-tip">A tiny lakeside adventure. A very determined visitor.</span><span>MADE FOR GENTLE MISCHIEF <i>✦</i></span></div>
+</main>
+<script src="engine.js"></script><script src="game.js"></script>
+</body>
+</html>
